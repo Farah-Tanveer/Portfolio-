@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: portfolio
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    plan: free
+
+  # Optional cron job to keep the free web service awake
+  # (Render free tier spins down after 15 mins of inactivity)
+  # - type: cron
+  #   name: keep-awake
+  #   env: python
+  #   schedule: "*/14 * * * *"
+  #   buildCommand: ""
+  #   startCommand: "curl https://portfolio.onrender.com/"
+  #   plan: free
