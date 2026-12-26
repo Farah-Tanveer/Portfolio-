@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }, { threshold: 0.08 });
-    document.querySelectorAll('.projects-grid, .skills-row').forEach(g => staggerObs.observe(g));
+    document.querySelectorAll('.projects-grid, .ai-projects-grid, .ideas-grid, .foundations-grid, .skills-row').forEach(g => staggerObs.observe(g));
 
     /* ── Active nav link ── */
     const sections = document.querySelectorAll('section[id]');
@@ -104,19 +104,52 @@ document.addEventListener('DOMContentLoaded', () => {
         obs.observe(el);
     }
 
+    /* ── Flagship experiment tabs ── */
+    const expTabs = document.querySelectorAll('.exp-tab');
+    const expPanels = document.querySelectorAll('.exp-panel');
+    expTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.exp;
+            expTabs.forEach(t => {
+                const isActive = t === tab;
+                t.classList.toggle('active', isActive);
+                t.setAttribute('aria-selected', String(isActive));
+            });
+            expPanels.forEach(p => {
+                p.classList.toggle('active', p.dataset.expPanel === target);
+            });
+        });
+    });
+
     /* ── Modal ── */
     const modal = document.getElementById('project-modal');
     const mTitle = document.getElementById('modal-title');
     const mDesc = document.getElementById('modal-description');
     const mLearn = document.getElementById('modal-learned');
+    const mScope = document.getElementById('modal-scope');
+    const mScopeBlock = document.getElementById('modal-scope-block');
+    const mTech = document.getElementById('modal-tech');
+    const mTechBlock = document.getElementById('modal-tech-block');
     const mClose = document.querySelector('.modal-close');
 
     if (modal) {
         document.querySelectorAll('.open-modal').forEach(btn => {
             btn.addEventListener('click', () => {
-                mTitle.textContent = btn.dataset.title;
-                mDesc.textContent = btn.dataset.description;
-                mLearn.textContent = btn.dataset.learned;
+                mTitle.textContent = btn.dataset.title || '';
+                mDesc.textContent = btn.dataset.description || '';
+                mLearn.textContent = btn.dataset.learned || '';
+
+                if (mScope && mScopeBlock) {
+                    const scope = btn.dataset.scope || '';
+                    mScope.textContent = scope;
+                    mScopeBlock.style.display = scope ? 'block' : 'none';
+                }
+                if (mTech && mTechBlock) {
+                    const tech = btn.dataset.tech || '';
+                    mTech.textContent = tech;
+                    mTechBlock.style.display = tech ? 'block' : 'none';
+                }
+
                 modal.style.display = 'block';
                 document.body.style.overflow = 'hidden';
             });
